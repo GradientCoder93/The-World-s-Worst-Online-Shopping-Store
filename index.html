@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KamzorMart — World's Worst Campus Merch Store</title>
+  <style>.hidden{display:none!important;}</style>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="rageVignette" class="rage-vignette" aria-hidden="true"></div>
+
+  <svg id="screenHair" class="screen-hair" viewBox="0 0 90 90" aria-hidden="true">
+    <path d="M9,77 C24,57 35,38 50,26 C62,16 71,17 83,8"
+          fill="none" stroke="#1e1b18" stroke-width="1.5" stroke-linecap="round" />
+  </svg>
+
+  <div id="screenFly" class="screen-fly" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <ellipse cx="9" cy="10" rx="5.2" ry="2.6" transform="rotate(-24 9 10)" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="0.7" />
+      <ellipse cx="15" cy="10" rx="5.2" ry="2.6" transform="rotate(24 15 10)" fill="rgba(226,232,240,0.9)" stroke="#475569" stroke-width="0.7" />
+      <ellipse cx="12" cy="13.5" rx="2.7" ry="4.5" fill="#0f172a" />
+      <circle cx="12" cy="8.5" r="2.1" fill="#0f172a" />
+    </svg>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hostel Loadshedding Power-Cut Flashlight Overlay -->
+  <div id="powerCutOverlay" class="powercut-overlay hidden" role="dialog" aria-modal="true" aria-label="Hostel Loadshedding blackout">
+    <div class="powercut-hud">
+      <strong>⚡ HOSTEL LOADSHEDDING!</strong> Sweep your cursor/finger to find the inverter switch •
+      Auto-restores in <strong id="powerCutCountdown">10</strong>s
+    </div>
+    <div id="powerCutBeam" class="powercut-beam" aria-hidden="true"></div>
+    <button type="button" id="inverterBtn" class="inverter-btn" title="Restore hostel power">
+      <span class="inverter-led" aria-hidden="true"></span>
+      🔌 Turn On Hostel Inverter
+    </button>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l1.2 13H4.8L6 7z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+          <path d="M11 11l-1.5 3h3L11 17" />
+        </svg>
+      </div>
+      <div>
+        <div id="brandName" class="brand-name">KamzorMart</div>
+        <div id="brandSub" class="brand-sub">Campus Merch • Delivered Eventually</div>
+      </div>
+    </div>
+
+    <div class="nav-stats">
+      <span class="stat-pill">Clicks Wasted: <strong id="clicksCount">0</strong></span>
+      <span class="stat-pill rage-pill">Frustration: <strong id="ragePercent">0%</strong></span>
+      <button type="button" id="papaModeBtn" class="papa-btn" title="Switch to innocent parent-safe stationery view">
+        👀 Papa: OFF
+      </button>
+      <button type="button" id="voiceBtn" class="voice-btn" title="Turn on talking Hinglish Support Bhaiya voice (SpeechSynthesis)">
+        🔇 Voice: OFF
+      </button>
+      <button type="button" id="powerCutBtn" class="power-btn" title="Trigger Hostel Loadshedding flashlight blackout">
+        ⚡ Power Cut
+      </button>
+      <button type="button" id="soundBtn" class="sound-btn" title="Toggle Web Audio effects">
+        🔊 Sound: ON
+      </button>
+      <a href="#ordersSection" class="nav-link-pill">Orders (<span id="navOrderCount">0</span>)</a>
+      <button type="button" id="openCartBtn" class="bag-btn">
+        🛒 Bag <span id="cartBadge" class="bag-badge">0</span>
+      </button>
+      <button type="button" id="navReceiptBtn" class="nav-action-btn" title="Open Canvas Receipt PNG">
+        🧾 Receipt
+      </button>
+      <button type="button" id="navResetBtn" class="nav-action-btn nav-reset-btn" title="Reset store, cart, frustration &amp; saved orders">
+        ↻ Reset
+      </button>
+    </div>
+  </header>
+
+  <div id="papaBanner" class="papa-banner hidden" role="status">
+    <strong>😇 Parent &amp; Warden-Safe View Active:</strong> Showing subsidised academic stationery labels.
+    Your real cart items, coupon math &amp; saved order totals stay untouched underneath.
+  </div>
+
+  <div id="meltdownBanner" class="meltdown-banner hidden" role="status">
+    <strong>🔥 MELTDOWN MODE:</strong> Arey bhai bas kar! Hostel Wi-Fi se tez tera gussa chal raha hai —
+    chai pi le, ya neeche "Reveal Real Prices" daba de!
+    <button type="button" id="meltdownResetBtn" class="meltdown-reset-btn">↻ Calm Down &amp; Reset</button>
+  </div>
+
+  <main class="page-wrapper">
+    <section class="hero-header">
+      <span id="heroBadge" class="badge">Free Campus Sample Store • ₹0 Actual Money Charged</span>
+      <h1 id="heroTitle">The World's Worst Online Shopping Store</h1>
+      <p id="heroSubtitle">
+        Hoodies, mugs, notebooks, and mild emotional damage. Prices are shy, filters are sarcastic,
+        and checkout builds character—yet every single order genuinely saves.
+      </p>
+    </section>
+
+    <section class="bargain-widget" aria-label="Price unlocker widget">
+      <div class="bargain-top">
+        <div>
+          <span class="mini-tag">INTERACTIVE CURSED WIDGET</span>
+          <h2>Desi Bhaav-Taal Meter (Unlock Hidden MRPs)</h2>
+          <p id="bargainMessage" class="bargain-msg">
+            Auntyji ne prices chhupa diye hain. Slide karke bhaav-taal karo (ya "Reveal Real Prices" dabao)!
+          </p>
+        </div>
+        <div class="bargain-actions">
+          <button type="button" id="openWheelBtn" class="wheel-launch-btn">🎡 Lucky Chakkar</button>
+          <button type="button" id="revealAllPricesBtn" class="btn-secondary">Reveal Real Prices</button>
+          <button type="button" id="calmCardsBtn" class="btn-ghost">Straighten Cards</button>
+        </div>
+      </div>
+
+      <div class="bargain-slider-row">
+        <span class="slider-end">MRP (Topper)</span>
+        <input type="range" id="bargainSlider" min="0" max="100" value="10" class="cursed-range" />
+        <span class="slider-end">Free? (Hosteler)</span>
+        <span id="bargainValuePill" class="value-pill">10% Off Ask</span>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Product search and filters">
+      <div class="control-group search-group">
+        <label for="searchInput">Search Campus Merch (Avoid saying "cheap" or "free")</label>
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Try typing hoodie, mug, cheap, free, discount, fast..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="inline-clear-btn hidden" title="Clear search">×</button>
+        </div>
+        <div id="searchCensorRow" class="censor-row hidden">
+          <small id="searchCensorNote" class="censor-note"></small>
+          <button type="button" id="undoSearchCensorBtn" class="undo-pill">Undo Censor</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="categorySelect">Department (Mostly Accurate)</label>
+        <select id="categorySelect">
+          <option value="all">All Regrets (8 Items)</option>
+          <option value="winter">Overpriced Hoodies &amp; Caps</option>
+          <option value="canteen">Canteen Trauma Gear</option>
+          <option value="academic">Viva &amp; Backlog Coping</option>
+        </select>
+        <small id="categoryGaslightNote" class="gaslight-note hidden"></small>
+      </div>
+
+      <div class="control-group">
+        <label for="sortSelect">Sort By (Pick Your Pain)</label>
+        <select id="sortSelect">
+          <option value="chaos">Default (Chaotic Vibes)</option>
+          <option value="price-desc">Price: Too High → Still High</option>
+          <option value="price-asc">Price: Pocket Money → Pain</option>
+          <option value="regret-desc">Regret Rating (High → Low)</option>
+          <option value="alpha">A → Z (Suspiciously Normal)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="catalog-meta">
+      <span id="catalogCountText">Showing 8 of 8 sample campus items</span>
+      <span class="meta-hint">Tip: Click any item's price tag individually or unlock all above.</span>
+    </div>
+
+    <section id="productGrid" class="product-grid" aria-label="Product catalog"></section>
+
+    <div id="emptyCatalog" class="empty-state hidden">
+      <div class="empty-emoji">🫥</div>
+      <h3>Nothing Matched Your Fancy Standards</h3>
+      <p id="emptyCatalogMsg">Try clearing the search bar or disabling auto-censor.</p>
+      <button type="button" id="resetFiltersBtn" class="btn-primary">Reset Filters &amp; Show All</button>
+    </div>
+
+    <section id="ordersSection" class="orders-section" aria-label="Order History Dashboard">
+      <div class="section-header">
+        <div>
+          <span class="mini-tag green-tag">LOCALSTORAGE DASHBOARD • LIVE CRUD</span>
+          <h2>Order History &amp; Spending Regrets</h2>
+          <p class="section-sub">
+            Every completed sample order persists across page refreshes. Search, edit, cancel/restore, delete, or download PNG receipts anytime.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="quickSampleOrderBtn" class="btn-secondary mini-btn">+ Load Demo Order</button>
+          <button type="button" id="ordersFinaleBtn" class="btn-primary mini-btn">⚡ Try Finale</button>
+          <button type="button" id="ordersReceiptBtn" class="btn-ghost mini-btn">🧾 Receipt PNG</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Orders</span>
+          <strong id="statTotalOrders">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Orders</span>
+          <strong id="statActiveOrders">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Items Bought</span>
+          <strong id="statItemsBought">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Fake ₹ Spent (Active)</span>
+          <strong id="statTotalSpent">₹0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Avg Rage Score</span>
+          <strong id="statAvgRage">0%</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Clicks Wasted</span>
+          <strong id="statClicksWasted">0</strong>
+        </div>
+      </div>
+
+      <div class="orders-controls">
+        <input
+          type="text"
+          id="orderSearchInput"
+          placeholder="Search orders by ID, name, hostel, or item..."
+          autocomplete="off"
+        />
+        <select id="orderStatusFilter">
+          <option value="all">All Statuses</option>
+          <option value="Confirmed">Confirmed Only</option>
+          <option value="Cancelled">Cancelled Only</option>
+        </select>
+      </div>
+
+      <div id="ordersList" class="orders-list"></div>
+
+      <div id="emptyOrders" class="empty-state small-empty">
+        <div class="empty-emoji">📦</div>
+        <h3>No Orders Yet (Your Wallet Is Proud)</h3>
+        <p>Add an item to your bag and survive the 3-step checkout to see real saved records here.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>© 2026 <strong>KamzorMart</strong> • Fictional Campus Merch Store built for Beauty &amp; The Bug (Ragebait UI)</div>
+      <div class="footer-links">
+        <button type="button" id="footerReceiptBtn" class="footer-link">Open Receipt PNG</button>
+        <span>•</span>
+        <button type="button" id="footerWheelBtn" class="footer-link">Spin Lucky Chakkar</button>
+        <span>•</span>
+        <button type="button" id="footerFinaleBtn" class="footer-link">Try Double-Cross Finale</button>
+        <span>•</span>
+        <button type="button" id="footerCookieBtn" class="footer-link">Cookie Settings</button>
+        <span>•</span>
+        <button type="button" id="footerResetBtn" class="footer-link footer-reset-link">Reset Store</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL 1: Awkward Shopping Bag -->
+  <div id="cartModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-box drawer-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="cartTitle">Your Awkward Shopping Bag</h3>
+          <p class="modal-sub">Quantity sliders build inner peace. Or unlock manual typing below.</p>
+        </div>
+        <button type="button" id="closeCartBtn" class="close-x" aria-label="Close bag">×</button>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <div id="emptyCartBox" class="empty-state small-empty hidden">
+        <div class="empty-emoji">🛍️</div>
+        <h3>Your Bag Is Empty</h3>
+        <p>Even the delivery bhaiya is disappointed. Pick a hoodie or mug first!</p>
+      </div>
+
+      <div id="cartAddonsBox" class="addons-panel hidden">
+        <h4>"Optional" Campus Protection Add-ons</h4>
+        <div id="cartAddonsList" class="addon-checks"></div>
+      </div>
+
+      <div id="cartSummaryBox" class="bag-summary hidden">
+        <div class="summary-line">
+          <span>Items Subtotal</span>
+          <strong id="bagSubtotal">₹0</strong>
+        </div>
+        <div class="summary-line">
+          <span>Add-ons Selected</span>
+          <strong id="bagAddons">₹0</strong>
+        </div>
+        <div class="summary-line total-line">
+          <span>Estimated Total</span>
+          <strong id="bagTotal">₹0</strong>
+        </div>
+        <p class="sim-disclaimer">Sample store simulation — ₹0 real money is charged.</p>
+        <div class="bag-actions">
+          <button type="button" id="clearCartBtn" class="btn-ghost">Empty Bag</button>
+          <button type="button" id="proceedCheckoutBtn" class="btn-primary">
+            Proceed to 3-Step Checkout →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Dramatic 3-Step Checkout -->
+  <div id="checkoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-box checkout-box">
+      <div class="modal-head">
+        <div>
+          <span class="mini-tag">DRAMATIC 3-STEP CHECKOUT</span>
+          <h3 id="checkoutTitle">Step 1 of 3 — Delivery &amp; Hostel Details</h3>
+        </div>
+        <button type="button" id="closeCheckoutBtn" class="close-x" aria-label="Close checkout">×</button>
+      </div>
+
+      <div class="stepper" aria-label="Checkout progress">
+        <div id="stepDot1" class="step-pill active">1. Details</div>
+        <div class="step-line"></div>
+        <div id="stepDot2" class="step-pill">2. Loot &amp; Tip</div>
+        <div class="step-line"></div>
+        <div id="stepDot3" class="step-pill">3. Panic Review</div>
+      </div>
+
+      <div id="checkoutStep1" class="checkout-step">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="custName">Student Full Name *</label>
+            <input type="text" id="custName" placeholder="e.g., Rohan Kulkarni" />
+            <small id="errCustName" class="error-note hidden"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="custHostel">Hostel / Campus Drop Point *</label>
+            <select id="custHostel">
+              <option value="Hostel A (Boys Wing)">Hostel A (Boys Wing)</option>
+              <option value="Hostel B (Girls Wing)">Hostel B (Girls Wing)</option>
+              <option value="Main Canteen Table #4">Main Canteen Table #4</option>
+              <option value="Central Library 2nd Floor">Central Library 2nd Floor</option>
+              <option value="PG Near Campus Gate">PG Near Campus Gate</option>
+            </select>
+            <small id="hostelGaslightNote" class="gaslight-note hidden"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custRoom">Room No. / Roll / Landmark *</label>
+          <input type="text" id="custRoom" placeholder="e.g., Room 304, Behind Water Cooler" />
+          <small id="errCustRoom" class="error-note hidden"></small>
+        </div>
+
+        <div class="form-group">
+          <div class="label-between">
+            <label for="phoneSlider">Mobile Number (Slider Mode) *</label>
+            <span id="phoneDisplay" class="value-pill mono">+91 98765 43210</span>
+          </div>
+
+          <div id="phoneSliderWrap" class="phone-slider-wrap">
+            <button type="button" id="phoneMinusBtn" class="mini-step-btn" title="Subtract 1">-1</button>
+            <input type="range" id="phoneSlider" min="6000000000" max="9999999999" step="1" value="9876543210" class="cursed-range" />
+            <button type="button" id="phonePlusBtn" class="mini-step-btn" title="Add 1">+1</button>
+          </div>
+
+          <div id="phoneManualWrap" class="hidden">
+            <input type="tel" id="phoneManualInput" maxlength="10" placeholder="Enter 10-digit mobile number" />
+          </div>
+
+          <div class="label-between">
+            <small id="phoneHelper" class="helper-note">Use slider or unlock normal typing if your thumb hurts.</small>
+            <button type="button" id="unlockPhoneBtn" class="undo-pill">Type Manually Instead</button>
+          </div>
+          <small id="errPhone" class="error-note hidden"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="custNote">Note for Delivery Bhaiya (Try "fast", "urgent", "free", "please")</label>
+          <textarea id="custNote" rows="2" placeholder="Leave near reception after morning lecture..."></textarea>
+          <div id="noteCensorRow" class="censor-row hidden">
+            <small id="noteCensorNote" class="censor-note"></small>
+            <button type="button" id="undoNoteCensorBtn" class="undo-pill">Undo Censor</button>
+          </div>
+        </div>
+
+        <div class="checkout-nav">
+          <button type="button" id="backToBagBtn" class="btn-ghost">← Back to Bag</button>
+          <button type="button" id="toStep2Btn" class="btn-primary">Next: Fees &amp; Promo →</button>
+        </div>
+      </div>
+
+      <div id="checkoutStep2" class="checkout-step hidden">
+        <div class="addons-panel">
+          <h4>Wait—Check Your "Optional" Convenience Add-ons</h4>
+          <p class="helper-note">Pre-checked because marketing seniors told us to. Feel free to uncheck!</p>
+          <div id="step2AddonsList" class="addon-checks"></div>
+        </div>
+
+        <div class="scratch-panel" aria-label="Interactive scratch card coupon">
+          <div class="scratch-head">
+            <div>
+              <span class="mini-tag scratch-tag">SILVER FOIL SCRATCH CARD</span>
+              <h4 id="scratchTitle">Scratch for a Surprise Campus Coupon</h4>
+            </div>
+            <span id="scratchProgressPill" class="value-pill">0% Scratched</span>
+          </div>
+
+          <div id="scratchStage" class="scratch-stage">
+            <div id="scratchPrize" class="scratch-prize">
+              <strong id="scratchPrizeHeading">Better Luck Next Semester 😅</strong>
+              <span id="scratchPrizeSub">Or score &gt; 9.0 CGPA to unlock discounts!</span>
+            </div>
+            <canvas id="scratchCanvas" width="460" height="108" class="scratch-canvas"></canvas>
+          </div>
+
+          <div class="scratch-footer">
+            <small id="scratchStatus" class="helper-note">Scrub with mouse, trackpad, or finger to erase the silver foil.</small>
+            <div class="scratch-actions">
+              <button type="button" id="scratchSkipBtn" class="undo-pill">Reveal Foil</button>
+              <button type="button" id="scratchBackupBtn" class="btn-secondary mini-btn hidden">
+                Scratch Backup Card (1 Free Try)
+              </button>
+              <button type="button" id="scratchApplyBtn" class="btn-primary mini-btn hidden">
+                Apply SCRATCH20 (20% Off)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-between">
+            <label for="promoInput">Promo Code (<code>CAMPUS10</code>, <code>FREEBIE</code>, <code>BACKLOG</code>, <code>SCRATCH20</code>, <code>WHEEL25</code>)</label>
+            <button type="button" id="step2WheelBtn" class="undo-pill wheel-mini-pill">🎡 Spin Chakkar (25%)</button>
+          </div>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Enter coupon code" />
+            <button type="button" id="applyPromoBtn" class="btn-secondary">Apply Code</button>
+          </div>
+          <small id="promoFeedback" class="helper-note"></small>
+        </div>
+
+        <div class="form-group">
+          <label>Tip for Delivery Bhaiya (Who Climbed 4 Floors)</label>
+          <div id="tipPicker" class="tip-grid">
+            <button type="button" class="tip-btn" data-tip="0">0% (Bold)</button>
+            <button type="button" class="tip-btn active" data-tip="5">5% (Chai)</button>
+            <button type="button" class="tip-btn" data-tip="10">10% (Maggi)</button>
+            <button type="button" class="tip-btn" data-tip="50">50% (Placed!)</button>
+          </div>
+          <small id="tipFeedback" class="gaslight-note hidden"></small>
+        </div>
+
+        <div class="live-step-total">
+          <span>Updated Sample Total:</span>
+          <strong id="step2Total">₹0</strong>
+        </div>
+
+        <div class="checkout-nav">
+          <button type="button" id="backToStep1Btn" class="btn-ghost">← Step 1</button>
+          <button type="button" id="toStep3Btn" class="btn-primary">Next: Final Review →</button>
+        </div>
+      </div>
+
+      <div id="checkoutStep3" class="checkout-step hidden">
+        <div id="reviewSummaryCard" class="review-card"></div>
+
+        <div id="paymentProgressWrap" class="payment-progress hidden">
+          <div class="progress-row">
+            <span class="mini-spinner" aria-hidden="true"></span>
+            <small id="paymentProgressText">Contacting Hostel UPI Gateway... 0%</small>
+          </div>
+          <div class="progress-track">
+            <div id="paymentProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="runaway-zone" id="runawayZone">
+          <button type="button" id="placeOrderBtn" class="runaway-btn">
+            Place Fake Order (₹0 Real)
+          </button>
+        </div>
+        <p id="dodgeCaption" class="dodge-caption">
+          Click carefully—this button has commitment issues (gives up after 4 dodges).
+        </p>
+
+        <div class="checkout-nav">
+          <button type="button" id="backToStep2Btn" class="btn-ghost">← Step 2</button>
+          <button type="button" id="skipToFinaleBtn" class="btn-secondary mini-btn skip-finale-btn">
+            ⚡ Skip Dodge &amp; Finish Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Fake Scary Double-Cross Finale -->
+  <div id="finaleModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="finaleBox" class="modal-box finale-box rejected-mode">
+      <div id="finaleStamp" class="finale-stamp stamped">ORDER REJECTED</div>
+      <div id="finaleIcon" class="finale-icon">✕</div>
+      <h3 id="finaleTitle">PAYMENT FAILED!</h3>
+      <p id="finaleText">Bank server just went for cutting chai break. Please panic for 1.5 seconds...</p>
+      <div id="finaleDetails" class="finale-details hidden"></div>
+      <div id="finaleActions" class="finale-actions hidden">
+        <button type="button" id="finaleReceiptBtn" class="btn-primary">Download Receipt PNG</button>
+        <button type="button" id="finaleHistoryBtn" class="btn-secondary">View Order History</button>
+        <button type="button" id="finaleCloseBtn" class="btn-ghost">Keep Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Fake-X Promo Popup -->
+  <div id="promoModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="promoBox" class="modal-box promo-box">
+      <button type="button" id="fakePromoX" class="fake-x" aria-label="Close promo">×</button>
+      <span class="mini-tag">CAMPUS FEST LOOT</span>
+      <h3>Upgrade to KamzorMart Prime Pro Max™</h3>
+      <p>
+        Pay <strong>₹999/semester</strong> and we promise to load the "Add to Bag" button
+        <strong>0.1 seconds faster</strong> (still no refund guarantee).
+      </p>
+      <p id="promoHint" class="error-note"></p>
+      <button type="button" id="promoBuyBtn" class="btn-primary full-w">
+        Activate Fake Prime (Just Kidding)
+      </button>
+      <button type="button" id="promoHumiliatingClose" class="humiliating-link">
+        No thanks, I enjoy paying full MRP like a 1st-year fresher.
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: HTML5 Canvas Receipt -->
+  <div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box receipt-box">
+      <div class="modal-head">
+        <div>
+          <h3>Official Campus Receipt &amp; Survival Certificate</h3>
+          <p class="modal-sub">
+            <span id="receiptPrintStatus" class="print-status printing">🖨️ Printing Thermal Receipt...</span>
+            • Generated offline via HTML5 Canvas.
+          </p>
+        </div>
+        <button type="button" id="closeReceiptBtn" class="close-x" aria-label="Close receipt">×</button>
+      </div>
+      <div class="receipt-printer-slot">
+        <div class="printer-lip" aria-hidden="true"></div>
+        <div id="receiptPaper" class="receipt-paper">
+          <canvas id="receiptCanvas" width="920" height="680" class="receipt-canvas"></canvas>
+        </div>
+      </div>
+      <div class="receipt-actions">
+        <button type="button" id="reprintReceiptBtn" class="btn-ghost">🖨️ Reprint</button>
+        <button type="button" id="downloadReceiptBtn" class="btn-primary">⬇ Download PNG Receipt</button>
+        <button type="button" id="doneReceiptBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: Edit Saved Order -->
+  <div id="editOrderModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box edit-box">
+      <div class="modal-head">
+        <div>
+          <h3>Edit Saved Order</h3>
+          <p id="editOrderIdLabel" class="modal-sub">KM-2026-0000</p>
+        </div>
+        <button type="button" id="closeEditOrderBtn" class="close-x" aria-label="Close edit modal">×</button>
+      </div>
+
+      <div class="form-group">
+        <label for="editCustName">Student Name</label>
+        <input type="text" id="editCustName" />
+      </div>
+      <div class="form-group">
+        <label for="editCustHostel">Hostel / Drop Point</label>
+        <select id="editCustHostel">
+          <option value="Hostel A (Boys Wing)">Hostel A (Boys Wing)</option>
+          <option value="Hostel B (Girls Wing)">Hostel B (Girls Wing)</option>
+          <option value="Main Canteen Table #4">Main Canteen Table #4</option>
+          <option value="Central Library 2nd Floor">Central Library 2nd Floor</option>
+          <option value="PG Near Campus Gate">PG Near Campus Gate</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editCustRoom">Room / Landmark</label>
+        <input type="text" id="editCustRoom" />
+      </div>
+      <div class="form-group">
+        <label for="editFirstItemQty">First Item Quantity (Recalculates Total ₹)</label>
+        <input type="number" id="editFirstItemQty" min="1" max="20" />
+      </div>
+      <div class="form-group">
+        <label for="editCustNote">Delivery Note</label>
+        <textarea id="editCustNote" rows="2"></textarea>
+      </div>
+
+      <div class="checkout-nav">
+        <button type="button" id="cancelEditOrderBtn" class="btn-ghost">Cancel</button>
+        <button type="button" id="saveEditOrderBtn" class="btn-primary">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Desi Lucky Chakkar Price-Roulette Wheel -->
+  <div id="wheelModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
+    <div class="modal-box wheel-box">
+      <div class="modal-head">
+        <div>
+          <span class="mini-tag wheel-tag">DESI LUCKY CHAKKAR • CANVAS ROULETTE</span>
+          <h3 id="wheelTitle">Spin for Real Discounts (Or Pure Trauma)</h3>
+          <p class="modal-sub">Physics-eased HTML5 Canvas wheel with peg-clack audio ticks.</p>
+        </div>
+        <button type="button" id="closeWheelBtn" class="close-x" aria-label="Close Lucky Chakkar">×</button>
+      </div>
+
+      <div class="wheel-stage">
+        <div id="wheelPointer" class="wheel-pointer" aria-hidden="true">▼</div>
+        <canvas id="wheelCanvas" width="420" height="420" class="wheel-canvas"></canvas>
+        <button type="button" id="wheelCenterSpinBtn" class="wheel-center-btn" aria-label="Spin wheel">SPIN</button>
+      </div>
+
+      <div id="wheelResultBox" class="wheel-result">
+        Ready! Spin the chakkar once and test your hostel luck.
+      </div>
+
+      <div class="wheel-actions">
+        <button type="button" id="wheelSpinBtn" class="btn-primary">🎡 Spin Lucky Chakkar</button>
+        <button type="button" id="wheelApplyBtn" class="btn-secondary hidden">Apply WHEEL25 (25% Off)</button>
+        <button type="button" id="wheelCloseActionBtn" class="btn-ghost">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hostage Cookie Banner -->
+  <div id="cookieBanner" class="cookie-banner hidden" role="region" aria-label="Cookie consent">
+    <div class="cookie-text">
+      <h3>🍪 Mandatory Hostel Biscuit &amp; Cookie Consent</h3>
+      <p id="cookieSubtitle">
+        We store your cart, orders, and emotional damage strictly in localStorage. Nothing leaves your browser.
+      </p>
+    </div>
+    <div class="cookie-buttons">
+      <button type="button" id="cookieAcceptBtn" class="cookie-accept">Accept All &amp; Proceed</button>
+      <button type="button" id="cookieRejectBtn" class="cookie-reject">Reject</button>
+    </div>
+  </div>
+
+  <!-- Corner Bot: Support Bhaiya -->
+  <div id="botWidget" class="bot-widget cookie-offset">
+    <div id="botPanel" class="bot-panel hidden">
+      <div class="bot-head">
+        <div>
+          <strong id="botTitle">Support Bhaiya</strong>
+          <small id="botSub">Online • Typing since last semester</small>
+        </div>
+        <button type="button" id="botCloseBtn" class="bot-close" aria-label="Minimize bot">–</button>
+      </div>
+      <div id="botMessages" class="bot-messages"></div>
+      <div class="bot-chips">
+        <button type="button" class="bot-chip" data-ask="cart">Cart Status</button>
+        <button type="button" class="bot-chip" data-ask="orders">My Orders</button>
+        <button type="button" class="bot-chip" data-ask="coupon">Coupon?</button>
+        <button type="button" class="bot-chip" data-ask="refund">Refund?</button>
+      </div>
+      <form id="botForm" class="bot-form">
+        <input type="text" id="botInput" placeholder="Ask about orders, cart, coupon..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <button type="button" id="botToggleBtn" class="bot-toggle" aria-label="Open Support Bhaiya chat">
+      <span id="botBadge" class="bot-badge">99+</span>
+      💬
+    </button>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
