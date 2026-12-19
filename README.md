@@ -1,4 +1,4 @@
-# KamzorMart — The World's Worst Online Shopping Store (v4)
+# KamzorMart — The World's Worst Online Shopping Store 
 
 Built for **Beauty & The Bug (Ragebait UI Track)** — a fictional Indian campus merch store designed to break everyday shopping habits with intentional Hinglish college humour while keeping **real, working e-commerce logic** underneath.
 
@@ -6,7 +6,7 @@ Built for **Beauty & The Bug (Ragebait UI Track)** — a fictional Indian campus
 - **100% On-Screen Controls:** Every single feature, wheel spin, blackout trigger, voice toggle, stealth mode, receipt preview, finale jump, and reset is directly clickable on the screen.
 - **No dead errors & no wiped data:** Every Ragebait trap resists 1–2 times for comedy (or 4 dodges on checkout), then accepts the user's real action and persists all orders in `localStorage`.
 
-## v4 Showcase Upgrades
+## Showcase Upgrades
 - **⚡ "Hostel Loadshedding" Power-Cut Flashlight Mode:** Click **`⚡ Power Cut`** in the navbar (or hit `85%+` rage for a one-time surprise blackout). A radial flashlight beam tracks your cursor/finger through the darkness to find and flip the blinking green **`🔌 Turn On Hostel Inverter`** breaker switch (auto-restores after 10 seconds, or press `Esc`, so nobody gets stuck).
 - **🎡 "Desi Lucky Chakkar" Price-Roulette Wheel:** Real HTML5 Canvas spinning wheel (`420×420`) with peg-clacking Web Audio ticks and ease-out physics, accessible from the Bhaav-Taal bar, Checkout Step 2, and footer. Spin 1 narrowly misses `WHEEL25` by 2 pixels with a comedic groan; Spin 2 hits **`WHEEL25` (`25% off sample items`)** dead-center, launches confetti, and auto-applies live to checkout math (no cart prices are doubled).
 - **🎙️ Live Talking "Support Bhaiya" Voice (`SpeechSynthesis`):** Opt-in **`🔇 Voice: OFF`** toggle in the navbar powered by the browser's built-in offline speech engine (prefers `en-IN` when installed). Talks smack in Hinglish during traps, Papa Mode (`Librarian Uncle`), Power Cut, Wheel Spins, Scratch Card, Runaway Button, Double-Cross Finale, and Support Bot replies.
