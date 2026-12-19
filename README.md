@@ -1,4 +1,4 @@
-# KamzorMart — The World's Worst Online Shopping Store 
+# KamzorMart — The World's Worst Online Shopping Store
 
 Built for **Beauty & The Bug (Ragebait UI Track)** — a fictional Indian campus merch store designed to break everyday shopping habits with intentional Hinglish college humour while keeping **real, working e-commerce logic** underneath.
 
